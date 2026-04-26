@@ -3,120 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة التعلم الحر | وجهتك للتميز</title>
+    <title>Hidden Source | عالم اللغات والمعرفة</title>
     <style>
         :root {
-            --main-color: #2563eb;
-            --accent-color: #7c3aed;
-            --bg-color: #f1f5f9;
+            --main-color: #00ff88;
+            --bg-color: #0b0e14;
+            --card-bg: #161b22;
+            --text-color: #e6edf3;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 0;
-            color: #1e293b;
-        }
-        header {
-            background: linear-gradient(135deg, var(--main-color), var(--accent-color));
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-            border-bottom-left-radius: 50px;
-            border-bottom-right-radius: 50px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        .container {
-            max-width: 1100px;
-            margin: -40px auto 40px;
-            padding: 0 20px;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-        }
-        .category-card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
-            border: 1px solid #e2e8f0;
-        }
-        .category-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--main-color);
-        }
-        .category-card h2 {
-            color: var(--main-color);
-            margin-top: 0;
-        }
-        .links-list {
-            list-style: none;
-            padding: 0;
-        }
-        .links-list li {
-            margin: 10px 0;
-            padding-bottom: 8px;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-        .links-list a {
-            text-decoration: none;
-            color: #475569;
-            font-weight: 500;
-        }
-        .links-list a:hover {
-            color: var(--accent-color);
-        }
-        footer {
-            text-align: center;
-            padding: 40px;
-            color: #64748b;
-        }
+        body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 20px; }
+        header { text-align: center; padding: 50px 0; border-bottom: 2px solid var(--main-color); }
+        h1 { color: var(--main-color); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+        .card { background: var(--card-bg); padding: 20px; border-radius: 12px; border: 1px solid #30363d; transition: 0.3s; }
+        .card:hover { border-color: var(--main-color); transform: translateY(-5px); }
+        h2 { color: #60efff; border-bottom: 1px solid #30363d; padding-bottom: 5px; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 12px 0; }
+        a { text-decoration: none; color: #adb5bd; transition: 0.3s; }
+        a:hover { color: var(--main-color); }
+        footer { text-align: center; margin-top: 50px; color: #8b949e; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>🌐 بوابة التعلم الذاتي</h1>
-    <p>أفضل المصادر التعليمية المجانية للعالم العربي في مكان واحد</p>
+    <h1>🌐 Hidden Source</h1>
+    <p>بوابتك لتعلم لغات العالم والبرمجة</p>
 </header>
 
-<div class="container">
-    <div class="grid">
-        <div class="category-card">
-            <h2>📚 منصات تعليمية شاملة</h2>
-            <ul class="links-list">
-                <li><a href="https://www.edraak.org" target="_blank">منصة إدراك (كافة المجالات)</a></li>
-                <li><a href="https://www.coursera.org" target="_blank">كورسير (جامعات عالمية)</a></li>
-                <li><a href="https://www.udemy.com" target="_blank">يوديمي (مهارات متنوعة)</a></li>
-            </ul>
-        </div>
+<div class="grid">
+    <div class="card">
+        <h2>🇬🇧 الإنجليزية</h2>
+        <ul>
+            <li><a href="https://www.zamericanenglish.net/" target="_blank">ذا أمريكان إنجلش</a></li>
+            <li><a href="https://learnenglish.britishcouncil.org/" target="_blank">المجلس الثقافي البريطاني</a></li>
+        </ul>
+    </div>
 
-        <div class="category-card">
-            <h2>🗣️ تعلم اللغات</h2>
-            <ul class="links-list">
-                <li><a href="https://www.duolingo.com" target="_blank">دولينجو (للمبتدئين)</a></li>
-                <li><a href="https://www.britishcouncil.org" target="_blank">المجلس الثقافي البريطاني</a></li>
-                <li><a href="https://www.zamericanenglish.net" target="_blank">ذا أمريكان إنجلش</a></li>
-            </ul>
-        </div>
+    <div class="card">
+        <h2>🇫🇷 الفرنسية</h2>
+        <ul>
+            <li><a href="https://www.tv5monde.com/en" target="_blank">TV5MONDE (تعلم الفرنسية)</a></li>
+            <li><a href="https://www.duolingo.com/" target="_blank">دولينجو فرنسي</a></li>
+        </ul>
+    </div>
 
-        <div class="category-card">
-            <h2>💻 التكنولوجيا والبرمجة</h2>
-            <ul class="links-list">
-                <li><a href="https://elzero.org" target="_blank">أكاديمية الزيرو (برمجة)</a></li>
-                <li><a href="https://academy.hsoub.com" target="_blank">أكاديمية حسوب</a></li>
-                <li><a href="https://www.freecodecamp.org" target="_blank">FreeCodeCamp</a></li>
-            </ul>
-        </div>
+    <div class="card">
+        <h2>🇩🇪 الألمانية</h2>
+        <ul>
+            <li><a href="https://www.goethe.de/" target="_blank">معهد جوته</a></li>
+            <li><a href="https://learngerman.dw.com/ar/overview" target="_blank">DW Learn German</a></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🇪🇸 الإسبانية</h2>
+        <ul>
+            <li><a href="https://www.busuu.com/" target="_blank">منصة Busuu</a></li>
+            <li><a href="https://www.memrise.com/" target="_blank">Memrise إسباني</a></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🇨🇳 الصينية (ماندرين)</h2>
+        <ul>
+            <li><a href="https://www.hsk.academy/" target="_blank">HSK Academy</a></li>
+            <li><a href="https://www.hellotalk.com/" target="_blank">HelloTalk (ممارسة اللغة)</a></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>💻 البرمجة والأمن</h2>
+        <ul>
+            <li><a href="https://elzero.org/" target="_blank">أكاديمية الزيرو</a></li>
+            <li><a href="https://tryhackme.com/" target="_blank">TryHackMe</a></li>
+        </ul>
     </div>
 </div>
 
 <footer>
-    <p>تم تطوير هذا الموقع لنشر المعرفة بواسطة <b>عبير حلمي</b> ✨</p>
+    تم التطوير بكل فخر بواسطة <br>
+    <strong>✨ عبير حلمي ✨</strong>
 </footer>
 
 </body>
 </html>
+
