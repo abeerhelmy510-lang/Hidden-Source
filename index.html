@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hidden Source | المصادر التعليمية الشاملة</title>
+    <title>Hidden Source | الموسوعة اللغوية الكبرى</title>
     <style>
         :root {
             --bg-color: #0d1117;
@@ -12,195 +12,170 @@
             --text-main: #c9d1d9;
             --text-dim: #8b949e;
             --accent-blue: #58a6ff;
+            --accent-red: #ff7b72;
+            --accent-purple: #d2a8ff;
         }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 20px; line-height: 1.6; }
+        header { text-align: center; padding: 60px 0; border-bottom: 2px solid var(--card-bg); }
+        header h1 { color: var(--neon-green); font-size: 3.5rem; margin: 0; }
 
-        header {
-            text-align: center;
-            margin: 40px 0;
-        }
+        .search-container { position: sticky; top: 10px; z-index: 1000; max-width: 800px; margin: 20px auto; }
+        #mainSearch { width: 100%; padding: 18px; border-radius: 30px; border: 2px solid var(--neon-green); background: #0d1117; color: white; box-shadow: 0 0 20px rgba(46, 204, 113, 0.2); outline: none; }
 
-        header h1 {
-            color: var(--neon-green);
-            font-size: 2.8rem;
-            text-shadow: 0 0 15px rgba(46, 204, 113, 0.2);
-            margin-bottom: 10px;
-        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .section-header { color: var(--neon-green); border-right: 6px solid var(--neon-green); padding-right: 15px; margin: 50px 0 25px; font-size: 2.2rem; }
 
-        .category-title {
-            width: 100%;
-            max-width: 1100px;
-            color: var(--neon-green);
-            border-right: 4px solid var(--neon-green);
-            padding-right: 15px;
-            margin: 40px 0 20px 0;
-            font-size: 1.5rem;
-            align-self: flex-start;
-        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; }
+        .card { background: var(--card-bg); border: 1px solid #30363d; border-radius: 15px; padding: 25px; }
+        .card h3 { color: var(--accent-blue); border-bottom: 1px solid #30363d; padding-bottom: 10px; margin-top: 0; }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
-            width: 100%;
-            max-width: 1100px;
-        }
+        .lang-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; list-style: none; padding: 0; font-size: 0.9rem; }
+        .lang-list li { padding: 5px; border-bottom: 1px solid #21262d; }
+        .tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 5px; float: left; }
+        .tag-red { background: rgba(255, 123, 114, 0.1); color: var(--accent-red); border: 1px solid var(--accent-red); }
+        .tag-blue { background: rgba(88, 166, 255, 0.1); color: var(--accent-blue); border: 1px solid var(--accent-blue); }
 
-        .card {
-            background: var(--card-bg);
-            border: 1px solid #30363d;
-            border-radius: 15px;
-            padding: 25px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
+        .platform-link { display: inline-block; margin-top: 15px; color: var(--neon-green); text-decoration: none; font-weight: bold; border: 1px solid var(--neon-green); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; }
+        .platform-link:hover { background: var(--neon-green); color: black; }
 
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: var(--neon-green);
-        }
-
-        .card h3 {
-            color: var(--accent-blue);
-            margin-top: 0;
-            font-size: 1.4rem;
-            border-bottom: 1px solid #30363d;
-            padding-bottom: 12px;
-        }
-
-        .card ul {
-            list-style: none;
-            padding: 0;
-            margin: 15px 0 0 0;
-        }
-
-        .card li {
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .source-link {
-            text-decoration: none;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.2s;
-        }
-
-        .source-link:hover {
-            color: var(--neon-green);
-            text-decoration: underline;
-        }
-
-        .tag {
-            background: #21262d;
-            color: var(--text-dim);
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            white-space: nowrap;
-        }
-
-        footer {
-            margin-top: 80px;
-            padding: 30px;
-            border-top: 1px solid #30363d;
-            width: 100%;
-            text-align: center;
-        }
-
-        .ro-brand {
-            color: var(--neon-green);
-            font-weight: bold;
-        }
+        footer { text-align: center; margin-top: 100px; padding: 50px; border-top: 1px solid #30363d; font-size: 1.2rem; }
+        .ro-brand { color: var(--neon-green); font-weight: bold; text-shadow: 0 0 5px var(--neon-green); }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Hidden Source 🌐</h1>
-        <p>دليلك المنسق لأفضل مصادر تعلم اللغات والبرمجة</p>
-    </header>
+<header>
+    <h1>Hidden Source 🌐</h1>
+    <p>الأرشيف اللغوي العملاق لجميع لغات العالم والبرمجة</p>
+</header>
 
-    <h2 class="category-title">🌍 اللغات الأوروبية</h2>
+<div class="search-container">
+    <input type="text" id="mainSearch" placeholder="ابحث في آلاف اللغات (مثلاً: الروسية، السومرية، Rust)..." onkeyup="search()">
+</div>
+
+<div class="container">
+
+    <h2 class="section-header">💻 موسوعة البرمجة (Coding Encyclopedia)</h2>
     <div class="grid">
         <div class="card">
-            <h3>🇬🇧 الإنجليزية</h3>
-            <ul>
-                <li><a href="https://www.zamericanenglish.net/" target="_blank" class="source-link">🔗 ذا أمريكان إنجلش</a> <span class="tag">منصة شاملة</span></li>
-                <li><a href="https://learnenglish.britishcouncil.org/" target="_blank" class="source-link">🔗 British Council</a> <span class="tag">رسمي</span></li>
-                <li><a href="https://www.duolingo.com/" target="_blank" class="source-link">🔗 Duolingo</a> <span class="tag">تفاعلي</span></li>
+            <h3>🌐 تطوير الويب (Frontend & Backend)</h3>
+            <ul class="lang-list">
+                <li>JavaScript <span class="tag tag-blue">Logic</span></li>
+                <li>HTML5 / CSS3 <span class="tag tag-blue">UI</span></li>
+                <li>TypeScript <span class="tag tag-blue">Scalable</span></li>
+                <li>PHP (v8+) <span class="tag tag-blue">Server</span></li>
+                <li>Ruby <span class="tag tag-blue">Rails</span></li>
+                <li>Go <span class="tag tag-blue">Microservices</span></li>
+                <li>Node.js <span class="tag tag-blue">Runtime</span></li>
+                <li>SQL / NoSQL <span class="tag tag-blue">Data</span></li>
             </ul>
+            <a href="https://www.w3schools.com" class="platform-link">تعلم من W3Schools</a>
         </div>
+
         <div class="card">
-            <h3>🇫🇷 الفرنسية</h3>
-            <ul>
-                <li><a href="https://apprendre.tv5monde.com/fr" target="_blank" class="source-link">🔗 TV5MONDE</a> <span class="tag">دروس مرئية</span></li>
-                <li><a href="https://www.youtube.com/@francaisavecpierre" target="_blank" class="source-link">🔗 Français avec Pierre</a> <span class="tag">يوتيوب</span></li>
+            <h3>🧠 الذكاء الاصطناعي والبيانات</h3>
+            <ul class="lang-list">
+                <li>Python <span class="tag tag-blue">Top 1</span></li>
+                <li>R Language <span class="tag tag-blue">Stats</span></li>
+                <li>Julia <span class="tag tag-blue">Math</span></li>
+                <li>Scala <span class="tag tag-blue">Big Data</span></li>
+                <li>SAS <span class="tag tag-blue">Business</span></li>
+                <li>MATLAB <span class="tag tag-blue">Matrix</span></li>
             </ul>
+            <a href="https://www.coursera.org" class="platform-link">تعلم من Coursera</a>
         </div>
+
         <div class="card">
-            <h3>🇩🇪 الألمانية</h3>
-            <ul>
-                <li><a href="https://learngerman.dw.com/en/overview" target="_blank" class="source-link">🔗 DW Learn German</a> <span class="tag">شامل</span></li>
-                <li><a href="https://www.goethe.de/" target="_blank" class="source-link">🔗 معهد جوته</a> <span class="tag">رسمي</span></li>
+            <h3>🕹️ الألعاب والأنظمة (Low Level)</h3>
+            <ul class="lang-list">
+                <li>C / C++ <span class="tag tag-blue">Extreme</span></li>
+                <li>C# (Unity) <span class="tag tag-blue">Gaming</span></li>
+                <li>Rust <span class="tag tag-blue">Safety</span></li>
+                <li>Assembly <span class="tag tag-blue">CPU</span></li>
+                <li>Fortran <span class="tag tag-blue">Classic</span></li>
+                <li>Ada <span class="tag tag-blue">Safety Critical</span></li>
+            </ul>
+            <a href="https://www.udemy.com" class="platform-link">تعلم من Udemy</a>
+        </div>
+    </div>
+
+    <h2 class="section-header">🌍 لغات القارات (World Languages)</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>🇷🇺 أوروبا واللغة الروسية</h3>
+            <ul class="lang-list">
+                <li>الروسية (Russian) <span class="tag tag-blue">Major</span></li>
+                <li>الإنجليزية (English) <span class="tag tag-blue">Global</span></li>
+                <li>الألمانية (German) <span class="tag tag-blue">Tech</span></li>
+                <li>الفرنسية (French) <span class="tag tag-blue">Culture</span></li>
+                <li>الإسبانية (Spanish) <span class="tag tag-blue">Wide</span></li>
+                <li>الإيطالية (Italian) <span class="tag tag-blue">Arts</span></li>
+            </ul>
+            <a href="https://www.duolingo.com" class="platform-link">تعلم من Duolingo</a>
+        </div>
+
+        <div class="card">
+            <h3>🌏 آسيا والشرق الأقصى</h3>
+            <ul class="lang-list">
+                <li>العربية (Arabic) <span class="tag tag-blue">Top 5</span></li>
+                <li>الصينية (Mandarin) <span class="tag tag-blue">Huge</span></li>
+                <li>اليابانية (Japanese) <span class="tag tag-blue">Anime</span></li>
+                <li>الكورية (Korean) <span class="tag tag-blue">K-Pop</span></li>
+                <li>الهندية (Hindi) <span class="tag tag-blue">India</span></li>
+                <li>الفيتنامية <span class="tag tag-blue">Asia</span></li>
+            </ul>
+            <a href="https://www.rosettastone.com" class="platform-link">تعلم من Rosetta Stone</a>
+        </div>
+    </div>
+
+    <h2 class="section-header">📜 لغات تاريخية ومنقرضة (Extinct & Rare)</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>🕰️ اللغات الميتة والقديمة</h3>
+            <ul class="lang-list">
+                <li>السومرية <span class="tag tag-red">Extinct</span></li>
+                <li>الهيروغليفية <span class="tag tag-red">Extinct</span></li>
+                <li>اللاتينية <span class="tag tag-red">Dead</span></li>
+                <li>الأكادية <span class="tag tag-red">Extinct</span></li>
+                <li>الفينيقية <span class="tag tag-red">Extinct</span></li>
+                <li>السنسكريتية <span class="tag tag-red">Classic</span></li>
+                <li>القبطية <span class="tag tag-red">Religious</span></li>
+            </ul>
+            <a href="https://www.omniglot.com" class="platform-link">استكشف من Omniglot</a>
+        </div>
+
+        <div class="card">
+            <h3>🔮 لغات غريبة واصطناعية</h3>
+            <ul class="lang-list">
+                <li>Esperanto <span class="tag tag-red">Global Goal</span></li>
+                <li>Klingon <span class="tag tag-red">Star Trek</span></li>
+                <li>Dothraki <span class="tag tag-red">GOT</span></li>
+                <li>Lojban <span class="tag tag-red">Logical</span></li>
+                <li>Toki Pona <span class="tag tag-red">Minimal</span></li>
             </ul>
         </div>
     </div>
 
-    <h2 class="category-title">🎎 اللغات الآسيوية</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>🇯🇵 اليابانية</h3>
-            <ul>
-                <li><a href="https://www.nhk.or.jp/lesson/arabic/" target="_blank" class="source-link">🔗 NHK World (عربي)</a> <span class="tag">رسمي</span></li>
-                <li><a href="https://www.tofugu.com/" target="_blank" class="source-link">🔗 Tofugu</a> <span class="tag">مصادر ومقالات</span></li>
-            </ul>
-        </div>
-        <div class="card">
-            <h3>🇰🇷 الكورية</h3>
-            <ul>
-                <li><a href="https://talktomeinkorean.com/" target="_blank" class="source-link">🔗 Talk To Me In Korean</a> <span class="tag">بودكاست</span></li>
-                <li><a href="https://www.howtostudykorean.com/" target="_blank" class="source-link">🔗 Study Korean</a> <span class="tag">قواعد</span></li>
-            </ul>
-        </div>
-        <div class="card">
-            <h3>🇨🇳 الصينية</h3>
-            <ul>
-                <li><a href="https://www.hskacademy.com/" target="_blank" class="source-link">🔗 HSK Academy</a> <span class="tag">اختبارات</span></li>
-                <li><a href="https://chineseforus.com/" target="_blank" class="source-link">🔗 Chinese For Us</a> <span class="tag">دروس</span></li>
-            </ul>
-        </div>
-    </div>
+</div>
 
-    <h2 class="category-title">💻 التكنولوجيا والبرمجة</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>🛠️ التطوير والأمن</h3>
-            <ul>
-                <li><a href="https://elzero.org/" target="_blank" class="source-link">🔗 أكاديمية الزيرو</a> <span class="tag">Web Dev</span></li>
-                <li><a href="https://tryhackme.com/" target="_blank" class="source-link">🔗 TryHackMe</a> <span class="tag">Cyber Security</span></li>
-                <li><a href="https://roadmap.sh/" target="_blank" class="source-link">🔗 Roadmap.sh</a> <span class="tag">مسارات تقنية</span></li>
-            </ul>
-        </div>
-    </div>
+<footer>
+    <p>تم تطوير الأرشيف بواسطة المبرمجة <span class="ro-brand">ro</span> | 2026</p>
+    <p style="font-size: 0.8rem; color: var(--text-dim);">هذه الصفحة مهيأة لاستيعاب آلاف اللغات الأخرى عبر إضافة المزيد من الـ Items</p>
+</footer>
 
-    <footer>
-        <p>تم التطوير بكل فخر بواسطة <span class="ro-brand">ro</span></p>
-    </footer>
+<script>
+    function search() {
+        let input = document.getElementById('mainSearch').value.toLowerCase();
+        let cards = document.querySelectorAll('.card');
+        let sections = document.querySelectorAll('.section-header');
+
+        cards.forEach(card => {
+            let text = card.innerText.toLowerCase();
+            card.style.display = text.includes(input) ? "block" : "none";
+        });
+    }
+</script>
 
 </body>
 </html>
-
