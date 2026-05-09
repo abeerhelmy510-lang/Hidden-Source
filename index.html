@@ -3,89 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hidden Source | عالم اللغات والمعرفة</title>
+    <title>Hidden Source | المصادر التعليمية الشاملة</title>
     <style>
         :root {
-            --main-color: #00ff88;
-            --bg-color: #0b0e14;
+            --bg-color: #0d1117;
             --card-bg: #161b22;
-            --text-color: #e6edf3;
+            --neon-green: #2ecc71;
+            --text-main: #c9d1d9;
+            --text-dim: #8b949e;
+            --accent-blue: #58a6ff;
         }
-        body { font-family: sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 20px; }
-        header { text-align: center; padding: 50px 0; border-bottom: 2px solid var(--main-color); }
-        h1 { color: var(--main-color); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
-        .card { background: var(--card-bg); padding: 20px; border-radius: 12px; border: 1px solid #30363d; transition: 0.3s; }
-        .card:hover { border-color: var(--main-color); transform: translateY(-5px); }
-        h2 { color: #60efff; border-bottom: 1px solid #30363d; padding-bottom: 5px; }
-        ul { list-style: none; padding: 0; }
-        li { margin: 12px 0; }
-        a { text-decoration: none; color: #adb5bd; transition: 0.3s; }
-        a:hover { color: var(--main-color); }
-        footer { text-align: center; margin-top: 50px; color: #8b949e; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        header h1 {
+            color: var(--neon-green);
+            font-size: 2.8rem;
+            text-shadow: 0 0 15px rgba(46, 204, 113, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .category-title {
+            width: 100%;
+            max-width: 1100px;
+            color: var(--neon-green);
+            border-right: 4px solid var(--neon-green);
+            padding-right: 15px;
+            margin: 40px 0 20px 0;
+            font-size: 1.5rem;
+            align-self: flex-start;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #30363d;
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-green);
+        }
+
+        .card h3 {
+            color: var(--accent-blue);
+            margin-top: 0;
+            font-size: 1.4rem;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 12px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+        }
+
+        .card li {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .source-link {
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .source-link:hover {
+            color: var(--neon-green);
+            text-decoration: underline;
+        }
+
+        .tag {
+            background: #21262d;
+            color: var(--text-dim);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 30px;
+            border-top: 1px solid #30363d;
+            width: 100%;
+            text-align: center;
+        }
+
+        .ro-brand {
+            color: var(--neon-green);
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>🌐 Hidden Source</h1>
-    <p>بوابتك لتعلم لغات العالم والبرمجة</p>
-</header>
+    <header>
+        <h1>Hidden Source 🌐</h1>
+        <p>دليلك المنسق لأفضل مصادر تعلم اللغات والبرمجة</p>
+    </header>
 
-<div class="grid">
-    <div class="card">
-        <h2>🇬🇧 الإنجليزية</h2>
-        <ul>
-            <li><a href="https://www.zamericanenglish.net/" target="_blank">ذا أمريكان إنجلش</a></li>
-            <li><a href="https://learnenglish.britishcouncil.org/" target="_blank">المجلس الثقافي البريطاني</a></li>
-        </ul>
+    <h2 class="category-title">🌍 اللغات الأوروبية</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>🇬🇧 الإنجليزية</h3>
+            <ul>
+                <li><a href="https://www.zamericanenglish.net/" target="_blank" class="source-link">🔗 ذا أمريكان إنجلش</a> <span class="tag">منصة شاملة</span></li>
+                <li><a href="https://learnenglish.britishcouncil.org/" target="_blank" class="source-link">🔗 British Council</a> <span class="tag">رسمي</span></li>
+                <li><a href="https://www.duolingo.com/" target="_blank" class="source-link">🔗 Duolingo</a> <span class="tag">تفاعلي</span></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🇫🇷 الفرنسية</h3>
+            <ul>
+                <li><a href="https://apprendre.tv5monde.com/fr" target="_blank" class="source-link">🔗 TV5MONDE</a> <span class="tag">دروس مرئية</span></li>
+                <li><a href="https://www.youtube.com/@francaisavecpierre" target="_blank" class="source-link">🔗 Français avec Pierre</a> <span class="tag">يوتيوب</span></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🇩🇪 الألمانية</h3>
+            <ul>
+                <li><a href="https://learngerman.dw.com/en/overview" target="_blank" class="source-link">🔗 DW Learn German</a> <span class="tag">شامل</span></li>
+                <li><a href="https://www.goethe.de/" target="_blank" class="source-link">🔗 معهد جوته</a> <span class="tag">رسمي</span></li>
+            </ul>
+        </div>
     </div>
 
-    <div class="card">
-        <h2>🇫🇷 الفرنسية</h2>
-        <ul>
-            <li><a href="https://www.tv5monde.com/en" target="_blank">TV5MONDE (تعلم الفرنسية)</a></li>
-            <li><a href="https://www.duolingo.com/" target="_blank">دولينجو فرنسي</a></li>
-        </ul>
+    <h2 class="category-title">🎎 اللغات الآسيوية</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>🇯🇵 اليابانية</h3>
+            <ul>
+                <li><a href="https://www.nhk.or.jp/lesson/arabic/" target="_blank" class="source-link">🔗 NHK World (عربي)</a> <span class="tag">رسمي</span></li>
+                <li><a href="https://www.tofugu.com/" target="_blank" class="source-link">🔗 Tofugu</a> <span class="tag">مصادر ومقالات</span></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🇰🇷 الكورية</h3>
+            <ul>
+                <li><a href="https://talktomeinkorean.com/" target="_blank" class="source-link">🔗 Talk To Me In Korean</a> <span class="tag">بودكاست</span></li>
+                <li><a href="https://www.howtostudykorean.com/" target="_blank" class="source-link">🔗 Study Korean</a> <span class="tag">قواعد</span></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🇨🇳 الصينية</h3>
+            <ul>
+                <li><a href="https://www.hskacademy.com/" target="_blank" class="source-link">🔗 HSK Academy</a> <span class="tag">اختبارات</span></li>
+                <li><a href="https://chineseforus.com/" target="_blank" class="source-link">🔗 Chinese For Us</a> <span class="tag">دروس</span></li>
+            </ul>
+        </div>
     </div>
 
-    <div class="card">
-        <h2>🇩🇪 الألمانية</h2>
-        <ul>
-            <li><a href="https://www.goethe.de/" target="_blank">معهد جوته</a></li>
-            <li><a href="https://learngerman.dw.com/ar/overview" target="_blank">DW Learn German</a></li>
-        </ul>
+    <h2 class="category-title">💻 التكنولوجيا والبرمجة</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>🛠️ التطوير والأمن</h3>
+            <ul>
+                <li><a href="https://elzero.org/" target="_blank" class="source-link">🔗 أكاديمية الزيرو</a> <span class="tag">Web Dev</span></li>
+                <li><a href="https://tryhackme.com/" target="_blank" class="source-link">🔗 TryHackMe</a> <span class="tag">Cyber Security</span></li>
+                <li><a href="https://roadmap.sh/" target="_blank" class="source-link">🔗 Roadmap.sh</a> <span class="tag">مسارات تقنية</span></li>
+            </ul>
+        </div>
     </div>
 
-    <div class="card">
-        <h2>🇪🇸 الإسبانية</h2>
-        <ul>
-            <li><a href="https://www.busuu.com/" target="_blank">منصة Busuu</a></li>
-            <li><a href="https://www.memrise.com/" target="_blank">Memrise إسباني</a></li>
-        </ul>
-    </div>
-
-    <div class="card">
-        <h2>🇨🇳 الصينية (ماندرين)</h2>
-        <ul>
-            <li><a href="https://www.hsk.academy/" target="_blank">HSK Academy</a></li>
-            <li><a href="https://www.hellotalk.com/" target="_blank">HelloTalk (ممارسة اللغة)</a></li>
-        </ul>
-    </div>
-
-    <div class="card">
-        <h2>💻 البرمجة والأمن</h2>
-        <ul>
-            <li><a href="https://elzero.org/" target="_blank">أكاديمية الزيرو</a></li>
-            <li><a href="https://tryhackme.com/" target="_blank">TryHackMe</a></li>
-        </ul>
-    </div>
-</div>
-
-<footer>
-    تم التطوير بكل فخر بواسطة <br>
-    <strong>✨ عبير حلمي ✨</strong>
-</footer>
+    <footer>
+        <p>تم التطوير بكل فخر بواسطة <span class="ro-brand">ro</span></p>
+    </footer>
 
 </body>
 </html>
