@@ -3,179 +3,301 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hidden Source | الموسوعة اللغوية الكبرى</title>
+    <title>Hidden Source</title>
+    <!-- خط عربي أنيق -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        /* --- الألوان والتصميم الأساسي (نفس تصميمك الأصلي) --- */
         :root {
-            --bg-color: #0d1117;
-            --card-bg: #161b22;
-            --neon-green: #2ecc71;
-            --text-main: #c9d1d9;
-            --text-dim: #8b949e;
-            --accent-blue: #58a6ff;
-            --accent-red: #ff7b72;
-            --accent-purple: #d2a8ff;
+            --bg-color: #121212;      /* أسود داكن للخلفية */
+            --card-bg: #1e1e1e;       /* رمادي داكن للكروت */
+            --primary-color: #4CAF50; /* الأخضر المميز بتاعك */
+            --text-color: #ffffff;    /* أبيض للنصوص */
+            --link-color: #b3b3b3;    /* لون الروابط */
+            --border-color: #2c2c2c;  /* لون الحدود */
         }
 
-        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 20px; line-height: 1.6; }
-        header { text-align: center; padding: 60px 0; border-bottom: 2px solid var(--card-bg); }
-        header h1 { color: var(--neon-green); font-size: 3.5rem; margin: 0; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-        .search-container { position: sticky; top: 10px; z-index: 1000; max-width: 800px; margin: 20px auto; }
-        #mainSearch { width: 100%; padding: 18px; border-radius: 30px; border: 2px solid var(--neon-green); background: #0d1117; color: white; box-shadow: 0 0 20px rgba(46, 204, 113, 0.2); outline: none; }
+        /* --- تصميم الرأس (الهيدر) --- */
+        header {
+            text-align: center;
+            padding: 20px 10px 10px;
+            width: 100%;
+            max-width: 600px; /* مناسب لحجم الموبايل */
+        }
 
-        .container { max-width: 1400px; margin: 0 auto; }
-        .section-header { color: var(--neon-green); border-right: 6px solid var(--neon-green); padding-right: 15px; margin: 50px 0 25px; font-size: 2.2rem; }
+        h1 {
+            color: var(--primary-color);
+            margin: 0 0 5px 0;
+            font-size: 24px;
+        }
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; }
-        .card { background: var(--card-bg); border: 1px solid #30363d; border-radius: 15px; padding: 25px; }
-        .card h3 { color: var(--accent-blue); border-bottom: 1px solid #30363d; padding-bottom: 10px; margin-top: 0; }
+        .subtitle {
+            font-size: 14px;
+            color: var(--link-color);
+            margin-bottom: 15px;
+        }
 
-        .lang-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; list-style: none; padding: 0; font-size: 0.9rem; }
-        .lang-list li { padding: 5px; border-bottom: 1px solid #21262d; }
-        .tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 5px; float: left; }
-        .tag-red { background: rgba(255, 123, 114, 0.1); color: var(--accent-red); border: 1px solid var(--accent-red); }
-        .tag-blue { background: rgba(88, 166, 255, 0.1); color: var(--accent-blue); border: 1px solid var(--accent-blue); }
+        /* الخط الأخضر الفاصل */
+        .divider {
+            width: 90%;
+            height: 2px;
+            background-color: var(--primary-color);
+            margin: 0 auto 20px auto;
+            border-radius: 5px;
+        }
 
-        .platform-link { display: inline-block; margin-top: 15px; color: var(--neon-green); text-decoration: none; font-weight: bold; border: 1px solid var(--neon-green); padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; }
-        .platform-link:hover { background: var(--neon-green); color: black; }
+        /* --- أدوات البحث والفلترة للموبايل --- */
+        .controls {
+            width: 90%;
+            max-width: 600px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
 
-        footer { text-align: center; margin-top: 100px; padding: 50px; border-top: 1px solid #30363d; font-size: 1.2rem; }
-        .ro-brand { color: var(--neon-green); font-weight: bold; text-shadow: 0 0 5px var(--neon-green); }
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-family: 'Tajawal', sans-serif;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        /* --- تصميم الكروت (عمودين للموبايل زي صورتك) --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* كارتين جنب بعض دائماً */
+            gap: 15px;
+            width: 90%;
+            max-width: 600px;
+            padding-bottom: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            font-size: 16px;
+            color: #79d6b5; /* درجة لون مقاربة للصورة */
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .card a {
+            display: block;
+            color: var(--link-color);
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .card a:last-child {
+            margin-bottom: 0;
+        }
+
+        .youtube-link {
+            color: #ff6b6b !important; /* تمييز روابط يوتيوب بلون مختلف بسيط */
+        }
+
+        /* --- الفوتر (التذييل) --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #777;
+            margin-top: 20px;
+            border-top: 1px dotted var(--border-color);
+            width: 90%;
+            max-width: 600px;
+        }
+
+        /* تعديل لو الشاشة صغيرة جداً */
+        @media (max-width: 350px) {
+            .cards-grid {
+                grid-template-columns: 1fr; /* كارت واحد لو الشاشة صغيرة أوي */
+            }
+        }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>Hidden Source 🌐</h1>
-    <p>الأرشيف اللغوي العملاق لجميع لغات العالم والبرمجة</p>
-</header>
+    <header>
+        <h1>Hidden Source 🌐</h1>
+        <div class="subtitle">بوابتك لتعلم لغات العالم والبرمجة</div>
+    </header>
+    
+    <div class="divider"></div>
 
-<div class="search-container">
-    <input type="text" id="mainSearch" placeholder="ابحث في آلاف اللغات (مثلاً: الروسية، السومرية، Rust)..." onkeyup="search()">
-</div>
-
-<div class="container">
-
-    <h2 class="section-header">💻 موسوعة البرمجة (Coding Encyclopedia)</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>🌐 تطوير الويب (Frontend & Backend)</h3>
-            <ul class="lang-list">
-                <li>JavaScript <span class="tag tag-blue">Logic</span></li>
-                <li>HTML5 / CSS3 <span class="tag tag-blue">UI</span></li>
-                <li>TypeScript <span class="tag tag-blue">Scalable</span></li>
-                <li>PHP (v8+) <span class="tag tag-blue">Server</span></li>
-                <li>Ruby <span class="tag tag-blue">Rails</span></li>
-                <li>Go <span class="tag tag-blue">Microservices</span></li>
-                <li>Node.js <span class="tag tag-blue">Runtime</span></li>
-                <li>SQL / NoSQL <span class="tag tag-blue">Data</span></li>
-            </ul>
-            <a href="https://www.w3schools.com" class="platform-link">تعلم من W3Schools</a>
-        </div>
-
-        <div class="card">
-            <h3>🧠 الذكاء الاصطناعي والبيانات</h3>
-            <ul class="lang-list">
-                <li>Python <span class="tag tag-blue">Top 1</span></li>
-                <li>R Language <span class="tag tag-blue">Stats</span></li>
-                <li>Julia <span class="tag tag-blue">Math</span></li>
-                <li>Scala <span class="tag tag-blue">Big Data</span></li>
-                <li>SAS <span class="tag tag-blue">Business</span></li>
-                <li>MATLAB <span class="tag tag-blue">Matrix</span></li>
-            </ul>
-            <a href="https://www.coursera.org" class="platform-link">تعلم من Coursera</a>
-        </div>
-
-        <div class="card">
-            <h3>🕹️ الألعاب والأنظمة (Low Level)</h3>
-            <ul class="lang-list">
-                <li>C / C++ <span class="tag tag-blue">Extreme</span></li>
-                <li>C# (Unity) <span class="tag tag-blue">Gaming</span></li>
-                <li>Rust <span class="tag tag-blue">Safety</span></li>
-                <li>Assembly <span class="tag tag-blue">CPU</span></li>
-                <li>Fortran <span class="tag tag-blue">Classic</span></li>
-                <li>Ada <span class="tag tag-blue">Safety Critical</span></li>
-            </ul>
-            <a href="https://www.udemy.com" class="platform-link">تعلم من Udemy</a>
+    <div class="controls">
+        <input type="text" id="search-input" class="search-input" placeholder="ابحث عن لغة أو مجال هنا...">
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="lang">اللغات</button>
+            <button class="filter-btn" data-filter="code">البرمجة</button>
         </div>
     </div>
 
-    <h2 class="section-header">🌍 لغات القارات (World Languages)</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>🇷🇺 أوروبا واللغة الروسية</h3>
-            <ul class="lang-list">
-                <li>الروسية (Russian) <span class="tag tag-blue">Major</span></li>
-                <li>الإنجليزية (English) <span class="tag tag-blue">Global</span></li>
-                <li>الألمانية (German) <span class="tag tag-blue">Tech</span></li>
-                <li>الفرنسية (French) <span class="tag tag-blue">Culture</span></li>
-                <li>الإسبانية (Spanish) <span class="tag tag-blue">Wide</span></li>
-                <li>الإيطالية (Italian) <span class="tag tag-blue">Arts</span></li>
-            </ul>
-            <a href="https://www.duolingo.com" class="platform-link">تعلم من Duolingo</a>
+    <div class="cards-grid" id="cards-container">
+        
+        <!-- الإنجليزية -->
+        <div class="card" data-category="lang">
+            <h2>الإنجليزية 🇬🇧</h2>
+            <a href="#" class="youtube-link">ZAmericanEnglish (يوتيوب)</a>
+            <a href="#">BBC Learning English</a>
+            <a href="#">المجلس الثقافي البريطاني</a>
         </div>
 
-        <div class="card">
-            <h3>🌏 آسيا والشرق الأقصى</h3>
-            <ul class="lang-list">
-                <li>العربية (Arabic) <span class="tag tag-blue">Top 5</span></li>
-                <li>الصينية (Mandarin) <span class="tag tag-blue">Huge</span></li>
-                <li>اليابانية (Japanese) <span class="tag tag-blue">Anime</span></li>
-                <li>الكورية (Korean) <span class="tag tag-blue">K-Pop</span></li>
-                <li>الهندية (Hindi) <span class="tag tag-blue">India</span></li>
-                <li>الفيتنامية <span class="tag tag-blue">Asia</span></li>
-            </ul>
-            <a href="https://www.rosettastone.com" class="platform-link">تعلم من Rosetta Stone</a>
+        <!-- الفرنسية -->
+        <div class="card" data-category="lang">
+            <h2>الفرنسية 🇫🇷</h2>
+            <a href="#" class="youtube-link">Français Authentique (يوتيوب)</a>
+            <a href="#">TV5MONDE (تعلم الفرنسية)</a>
+            <a href="#">Podcast Français</a>
         </div>
+
+        <!-- الإسبانية -->
+        <div class="card" data-category="lang">
+            <h2>الإسبانية 🇪🇸</h2>
+            <a href="#" class="youtube-link">Butterfly Spanish (يوتيوب)</a>
+            <a href="#">منصة Busuu</a>
+            <a href="#">Memrise إسباني</a>
+        </div>
+
+        <!-- الألمانية -->
+        <div class="card" data-category="lang">
+            <h2>الألمانية 🇩🇪</h2>
+            <a href="#" class="youtube-link">Herr Antrim (يوتيوب)</a>
+            <a href="#">معهد جوته</a>
+            <a href="#">DW Learn German</a>
+        </div>
+
+        <!-- الصينية -->
+        <div class="card" data-category="lang">
+            <h2>الصينية 🇨🇳</h2>
+            <a href="#" class="youtube-link">Everyday Chinese (يوتيوب)</a>
+            <a href="#">HSK Academy</a>
+            <a href="#">HelloTalk (ممارسة)</a>
+        </div>
+
+        <!-- اليابانية (جديد) -->
+        <div class="card" data-category="lang">
+            <h2>اليابانية 🇯🇵</h2>
+            <a href="#" class="youtube-link">Japanese Ammo (يوتيوب)</a>
+            <a href="#">NHK World Japan</a>
+            <a href="#">Tofugu</a>
+        </div>
+
+        <!-- الإيطالية (جديد) -->
+        <div class="card" data-category="lang">
+            <h2>الإيطالية 🇮🇹</h2>
+            <a href="#" class="youtube-link">Italy Made Easy (يوتيوب)</a>
+            <a href="#">Loecsen إيطالي</a>
+            <a href="#">Busuu</a>
+        </div>
+
+        <!-- البرمجة والأمن -->
+        <div class="card" data-category="code">
+            <h2>البرمجة والأمن 💻</h2>
+            <a href="#" class="youtube-link">أكاديمية الزيرو (يوتيوب)</a>
+            <a href="#">TryHackMe</a>
+            <a href="#">FreeCodeCamp</a>
+        </div>
+
     </div>
 
-    <h2 class="section-header">📜 لغات تاريخية ومنقرضة (Extinct & Rare)</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>🕰️ اللغات الميتة والقديمة</h3>
-            <ul class="lang-list">
-                <li>السومرية <span class="tag tag-red">Extinct</span></li>
-                <li>الهيروغليفية <span class="tag tag-red">Extinct</span></li>
-                <li>اللاتينية <span class="tag tag-red">Dead</span></li>
-                <li>الأكادية <span class="tag tag-red">Extinct</span></li>
-                <li>الفينيقية <span class="tag tag-red">Extinct</span></li>
-                <li>السنسكريتية <span class="tag tag-red">Classic</span></li>
-                <li>القبطية <span class="tag tag-red">Religious</span></li>
-            </ul>
-            <a href="https://www.omniglot.com" class="platform-link">استكشف من Omniglot</a>
-        </div>
+    <footer>
+        تم التطوير بكل فخر بواسطة<br>
+        ✨ عبير حلمي ✨
+    </footer>
 
-        <div class="card">
-            <h3>🔮 لغات غريبة واصطناعية</h3>
-            <ul class="lang-list">
-                <li>Esperanto <span class="tag tag-red">Global Goal</span></li>
-                <li>Klingon <span class="tag tag-red">Star Trek</span></li>
-                <li>Dothraki <span class="tag tag-red">GOT</span></li>
-                <li>Lojban <span class="tag tag-red">Logical</span></li>
-                <li>Toki Pona <span class="tag tag-red">Minimal</span></li>
-            </ul>
-        </div>
-    </div>
+    <!-- سكريبت التشغيل للبحث والفلترة -->
+    <script>
+        const searchInput = document.getElementById('search-input');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.card');
 
-</div>
-
-<footer>
-    <p>تم تطوير الأرشيف بواسطة المبرمجة <span class="ro-brand">ro</span> | 2026</p>
-    <p style="font-size: 0.8rem; color: var(--text-dim);">هذه الصفحة مهيأة لاستيعاب آلاف اللغات الأخرى عبر إضافة المزيد من الـ Items</p>
-</footer>
-
-<script>
-    function search() {
-        let input = document.getElementById('mainSearch').value.toLowerCase();
-        let cards = document.querySelectorAll('.card');
-        let sections = document.querySelectorAll('.section-header');
-
-        cards.forEach(card => {
-            let text = card.innerText.toLowerCase();
-            card.style.display = text.includes(input) ? "block" : "none";
+        // كود البحث
+        searchInput.addEventListener('keyup', () => {
+            const searchValue = searchInput.value.toLowerCase();
+            cards.forEach(card => {
+                const title = card.querySelector('h2').innerText.toLowerCase();
+                if (title.includes(searchValue)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
         });
-    }
-</script>
 
+        // كود الفلترة (الكل - لغات - برمجة)
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                btn.classList.add('active');
+                
+                const filterValue = btn.getAttribute('data-filter');
+                
+                cards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
