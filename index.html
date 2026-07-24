@@ -3,171 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hidden Source</title>
-    <!-- خط عربي أنيق -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <title>Hidden Source - الموسوعة الشاملة العملاقة</title>
     <style>
-        /* --- الألوان والتصميم الأساسي (نفس تصميمك الأصلي) --- */
-        :root {
-            --bg-color: #121212;      /* أسود داكن للخلفية */
-            --card-bg: #1e1e1e;       /* رمادي داكن للكروت */
-            --primary-color: #4CAF50; /* الأخضر المميز بتاعك */
-            --text-color: #ffffff;    /* أبيض للنصوص */
-            --link-color: #b3b3b3;    /* لون الروابط */
-            --border-color: #2c2c2c;  /* لون الحدود */
-        }
-
         body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            background-color: #0b0b10;
+            color: #d1d1d1;
+            font-family: sans-serif;
             margin: 0;
             padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* --- تصميم الرأس (الهيدر) --- */
-        header {
             text-align: center;
-            padding: 20px 10px 10px;
+        }
+
+        header { padding: 25px 10px; background: #12121a; border-bottom: 2px solid #222; }
+        h1 { color: #00e676; margin: 0 0 5px 0; font-size: 28px; }
+        .subtitle { font-size: 14px; color: #888; }
+        .divider { width: 90%; height: 2px; margin: 15px auto; background-color: #222; }
+
+        /* الألوان والأقسام */
+        .color-green { color: #00e676; border-color: #00e676; }
+        .color-purple { color: #ab47bc; border-color: #ab47bc; }
+        .color-blue { color: #4dd0e1; border-color: #4dd0e1; }
+
+        .view-section {
+            display: none;
+            padding: 15px;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .active-view { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-btn {
+            display: block;
             width: 100%;
-            max-width: 600px; /* مناسب لحجم الموبايل */
+            background-color: #161622;
+            border: 2px solid;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+            text-align: right;
+        }
+        .main-btn:active { transform: scale(0.97); }
+
+        .category-title {
+            font-size: 20px;
+            margin: 20px 0 15px 0;
+            text-align: right;
+            padding-right: 10px;
+            border-right: 4px solid;
         }
 
-        h1 {
-            color: var(--primary-color);
-            margin: 0 0 5px 0;
-            font-size: 24px;
-        }
-
-        .subtitle {
-            font-size: 14px;
-            color: var(--link-color);
+        /* صندوق التفاصيل الدقيقة */
+        .details-card {
+            background-color: #161622;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: right;
+            border-right: 5px solid;
             margin-bottom: 15px;
+            line-height: 1.8;
         }
+        .details-card h2 { margin-top: 0; text-align: center; border-bottom: 1px solid #333; padding-bottom: 10px; font-size: 22px; }
+        .details-card p { font-size: 14px; margin-bottom: 12px; }
+        .details-card strong { color: #fff; }
+        .sample-word { background-color: #20202c; padding: 12px; border-radius: 8px; text-align: center; font-size: 15px; margin: 15px 0; color: #ffd54f; border: 1px dashed #444; }
 
-        /* الخط الأخضر الفاصل */
-        .divider {
-            width: 90%;
-            height: 2px;
-            background-color: var(--primary-color);
-            margin: 0 auto 20px auto;
-            border-radius: 5px;
-        }
-
-        /* --- أدوات البحث والفلترة للموبايل --- */
-        .controls {
-            width: 90%;
-            max-width: 600px;
+        /* صندوق روابط التعلم */
+        .links-container {
+            background-color: #111118;
+            border-radius: 12px;
+            padding: 18px;
+            text-align: right;
+            border: 1px solid #333;
             margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
         }
-
-        .search-input {
-            width: 100%;
+        .links-container h3 { color: #00e676; margin-top: 0; font-size: 16px; border-bottom: 1px solid #222; padding-bottom: 8px; text-align: center; }
+        .links-container a {
+            display: block;
+            background-color: #1a1a26;
+            color: #4dd0e1;
+            text-decoration: none;
             padding: 12px;
             border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background-color: var(--card-bg);
-            color: var(--text-color);
-            font-family: 'Tajawal', sans-serif;
-            box-sizing: border-box;
-            outline: none;
-        }
-
-        .search-input:focus {
-            border-color: var(--primary-color);
-        }
-
-        .filters {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .filter-btn {
-            background-color: var(--card-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
-            padding: 8px 15px;
-            border-radius: 8px;
-            font-family: 'Tajawal', sans-serif;
+            margin-top: 10px;
+            text-align: center;
+            border: 1px solid #333;
             font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background-color: transparent;
+            color: #aaa;
+            border: 1px solid #555;
+            padding: 12px;
+            border-radius: 8px;
             cursor: pointer;
-        }
-
-        .filter-btn.active {
-            background-color: var(--primary-color);
-            color: #fff;
-            border-color: var(--primary-color);
-        }
-
-        /* --- تصميم الكروت (عمودين للموبايل زي صورتك) --- */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr; /* كارتين جنب بعض دائماً */
-            gap: 15px;
-            width: 90%;
-            max-width: 600px;
-            padding-bottom: 30px;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 15px 10px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
-
-        .card h2 {
-            font-size: 16px;
-            color: #79d6b5; /* درجة لون مقاربة للصورة */
-            margin-top: 0;
-            margin-bottom: 15px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-        }
-
-        .card a {
-            display: block;
-            color: var(--link-color);
-            text-decoration: none;
-            font-size: 13px;
-            margin-bottom: 12px;
-            line-height: 1.4;
-        }
-
-        .card a:last-child {
-            margin-bottom: 0;
-        }
-
-        .youtube-link {
-            color: #ff6b6b !important; /* تمييز روابط يوتيوب بلون مختلف بسيط */
-        }
-
-        /* --- الفوتر (التذييل) --- */
-        footer {
-            text-align: center;
-            padding: 20px;
-            font-size: 12px;
-            color: #777;
-            margin-top: 20px;
-            border-top: 1px dotted var(--border-color);
-            width: 90%;
-            max-width: 600px;
-        }
-
-        /* تعديل لو الشاشة صغيرة جداً */
-        @media (max-width: 350px) {
-            .cards-grid {
-                grid-template-columns: 1fr; /* كارت واحد لو الشاشة صغيرة أوي */
-            }
+            margin-top: 10px;
+            font-size: 14px;
+            width: 100%;
         }
     </style>
 </head>
@@ -175,129 +116,615 @@
 
     <header>
         <h1>Hidden Source 🌐</h1>
-        <div class="subtitle">بوابتك لتعلم لغات العالم والبرمجة</div>
+        <div class="subtitle">الموسوعة الشاملة والعملاقة للغات والبرمجة (30 لغة بتفاصيلها الكاملة)</div>
     </header>
-    
     <div class="divider"></div>
 
-    <div class="controls">
-        <input type="text" id="search-input" class="search-input" placeholder="ابحث عن لغة أو مجال هنا...">
-        <div class="filters">
-            <button class="filter-btn active" data-filter="all">الكل</button>
-            <button class="filter-btn" data-filter="lang">اللغات</button>
-            <button class="filter-btn" data-filter="code">البرمجة</button>
-        </div>
+    <!-- الشاشة الرئيسية -->
+    <div id="home-view" class="view-section active-view">
+        <button class="main-btn color-green" onclick="showView('arab-world-langs')">🌍 اللغات المشهورة في الوطن العربي وعالمياً (10 لغات)</button>
+        <button class="main-btn color-purple" onclick="showView('forgotten-museum')">💎 متحف اللغات المنسية والقديمة (10 لغات)</button>
+        <button class="main-btn color-blue" onclick="showView('programming-hub')">💻 لغات البرمجة والتطوير الشاملة (10 لغات)</button>
     </div>
 
-    <div class="cards-grid" id="cards-container">
-        
-        <!-- الإنجليزية -->
-        <div class="card" data-category="lang">
-            <h2>الإنجليزية 🇬🇧</h2>
-            <a href="#" class="youtube-link">ZAmericanEnglish (يوتيوب)</a>
-            <a href="#">BBC Learning English</a>
-            <a href="#">المجلس الثقافي البريطاني</a>
-        </div>
-
-        <!-- الفرنسية -->
-        <div class="card" data-category="lang">
-            <h2>الفرنسية 🇫🇷</h2>
-            <a href="#" class="youtube-link">Français Authentique (يوتيوب)</a>
-            <a href="#">TV5MONDE (تعلم الفرنسية)</a>
-            <a href="#">Podcast Français</a>
-        </div>
-
-        <!-- الإسبانية -->
-        <div class="card" data-category="lang">
-            <h2>الإسبانية 🇪🇸</h2>
-            <a href="#" class="youtube-link">Butterfly Spanish (يوتيوب)</a>
-            <a href="#">منصة Busuu</a>
-            <a href="#">Memrise إسباني</a>
-        </div>
-
-        <!-- الألمانية -->
-        <div class="card" data-category="lang">
-            <h2>الألمانية 🇩🇪</h2>
-            <a href="#" class="youtube-link">Herr Antrim (يوتيوب)</a>
-            <a href="#">معهد جوته</a>
-            <a href="#">DW Learn German</a>
-        </div>
-
-        <!-- الصينية -->
-        <div class="card" data-category="lang">
-            <h2>الصينية 🇨🇳</h2>
-            <a href="#" class="youtube-link">Everyday Chinese (يوتيوب)</a>
-            <a href="#">HSK Academy</a>
-            <a href="#">HelloTalk (ممارسة)</a>
-        </div>
-
-        <!-- اليابانية (جديد) -->
-        <div class="card" data-category="lang">
-            <h2>اليابانية 🇯🇵</h2>
-            <a href="#" class="youtube-link">Japanese Ammo (يوتيوب)</a>
-            <a href="#">NHK World Japan</a>
-            <a href="#">Tofugu</a>
-        </div>
-
-        <!-- الإيطالية (جديد) -->
-        <div class="card" data-category="lang">
-            <h2>الإيطالية 🇮🇹</h2>
-            <a href="#" class="youtube-link">Italy Made Easy (يوتيوب)</a>
-            <a href="#">Loecsen إيطالي</a>
-            <a href="#">Busuu</a>
-        </div>
-
-        <!-- البرمجة والأمن -->
-        <div class="card" data-category="code">
-            <h2>البرمجة والأمن 💻</h2>
-            <a href="#" class="youtube-link">أكاديمية الزيرو (يوتيوب)</a>
-            <a href="#">TryHackMe</a>
-            <a href="#">FreeCodeCamp</a>
-        </div>
-
+    <!-- قوائم الأقسام الفرعية -->
+    <div id="arab-world-langs" class="view-section">
+        <h2 class="category-title color-green">اللغات المشهورة عالمياً وعربياً</h2>
+        <button class="main-btn color-green" onclick="showView('lang-arabic')">📖 اللغة العربية الفصحى</button>
+        <button class="main-btn color-green" onclick="showView('lang-english')">🇬🇧 اللغة الإنجليزية</button>
+        <button class="main-btn color-green" onclick="showView('lang-french')">🇫🇷 اللغة الفرنسية</button>
+        <button class="main-btn color-green" onclick="showView('lang-turkish')">🇹🇷 اللغة التركية الحديثة</button>
+        <button class="main-btn color-green" onclick="showView('lang-spanish')">🇪🇸 اللغة الإسبانية</button>
+        <button class="main-btn color-green" onclick="showView('lang-german')">🇩🇪 اللغة الألمانية</button>
+        <button class="main-btn color-green" onclick="showView('lang-italian')">🇮🇹 اللغة الإيطالية</button>
+        <button class="main-btn color-green" onclick="showView('lang-russian')">🇷🇺 اللغة الروسية</button>
+        <button class="main-btn color-green" onclick="showView('lang-chinese')">🇨🇳 اللغة الصينية (الماندرين)</button>
+        <button class="main-btn color-green" onclick="showView('lang-japanese')">🇯🇵 اللغة اليابانية</button>
+        <button class="back-btn" onclick="showView('home-view')">⬅ رجوع للرئيسية</button>
     </div>
 
-    <footer>
-        تم التطوير بكل فخر بواسطة<br>
-        ✨ عبير حلمي ✨
-    </footer>
+    <div id="forgotten-museum" class="view-section">
+        <h2 class="category-title color-purple">متحف اللغات المنسية والقديمة</h2>
+        <button class="main-btn color-purple" onclick="showView('lang-coptic')">ⲙⲉⲧⲣⲉⲙⲛⲭⲏⲙⲓ - اللغة القبطية المصرية</button>
+        <button class="main-btn color-purple" onclick="showView('lang-aramaic')">𐡀𐡓𐡌𐡉𐡀 - اللغة الآرامية القديمة</button>
+        <button class="main-btn color-purple" onclick="showView('lang-hieroglyphic')">𓀀 - اللغة الهيروغليفية</button>
+        <button class="main-btn color-purple" onclick="showView('lang-sumerian')">𒀭 - اللغة السومرية المسمارية</button>
+        <button class="main-btn color-purple" onclick="showView('lang-phoenician')">𐤕 - اللغة الفينيقية (أم الأبجديات)</button>
+        <button class="main-btn color-purple" onclick="showView('lang-oldnorse')">ᚠ - اللغة النوردية القديمة (الفايكنج)</button>
+        <button class="main-btn color-purple" onclick="showView('lang-latin')">🏛️ - اللغة اللاتينية الكلاسيكية</button>
+        <button class="main-btn color-purple" onclick="showView('lang-sanskrit')">🕉️ - اللغة السنسكريتية المقدسة</button>
+        <button class="main-btn color-purple" onclick="showView('lang-esperanto')">🌍 - لغة الإسبرانتو المصنوعة</button>
+        <button class="main-btn color-purple" onclick="showView('lang-amazigh')">ⴰ - اللغة الأمازيغية (تيفيناغ)</button>
+        <button class="back-btn" onclick="showView('home-view')">⬅ رجوع للرئيسية</button>
+    </div>
 
-    <!-- سكريبت التشغيل للبحث والفلترة -->
+    <div id="programming-hub" class="view-section">
+        <h2 class="category-title color-blue">لغات البرمجة والتطوير</h2>
+        <button class="main-btn color-blue" onclick="showView('prog-python')">🐍 بايثون (Python)</button>
+        <button class="main-btn color-blue" onclick="showView('prog-js')">⚡ جافا سكريبت (JavaScript)</button>
+        <button class="main-btn color-blue" onclick="showView('prog-html')">🌐 لغة الهيكل (HTML)</button>
+        <button class="main-btn color-blue" onclick="showView('prog-css')">🎨 تنسيق الصفحات (CSS)</button>
+        <button class="main-btn color-blue" onclick="showView('prog-cpp')">⚙️ لغة سي بلس بلس (++C)</button>
+        <button class="main-btn color-blue" onclick="showView('prog-java')">☕ لغة جافا (Java)</button>
+        <button class="main-btn color-blue" onclick="showView('prog-php')">🐘 لغة بي إتش بي (PHP)</button>
+        <button class="main-btn color-blue" onclick="showView('prog-sql')">🗄️ قواعد البيانات (SQL)</button>
+        <button class="main-btn color-blue" onclick="showView('prog-ts')">🔷 تايپ سكريبت (TypeScript)</button>
+        <button class="main-btn color-blue" onclick="showView('prog-csharp')">🎯 لغة سي شارب (#C)</button>
+        <button class="back-btn" onclick="showView('home-view')">⬅ رجوع للرئيسية</button>
+    </div>
+
+
+    <!-- ==========================================================
+         تفاصيل اللغات المشهورة (10 لغات)
+    =========================================================== -->
+
+    <!-- 1. العربية -->
+    <div id="lang-arabic" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة العربية الفصحى</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> تطورت تاريخياً من اللهجات السامية في جزيرة العرب وبلغت ذروة فصاحتها في العصر الجاهلي.</p>
+            <p><strong>سنة الظهور:</strong> توثقت بشكل قياسي مع نزول القرآن الكريم في القرن السابع الميلادي (حوالي 610 م).</p>
+            <p><strong>لماذا نشأت:</strong> كأداة تواصل وتلاحم بين القبائل العربية، ثم توحدت قواعد النحو لحماية النص القرآني من اللحن.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة مقدسة لأكثر من مليار ونصف مسلم، تمتلك بحوراً شعرية وبلاغية هائلة وتستوعب كافة علوم العصر.</p>
+            <div class="sample-word">مثال: « اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ »</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة العربية</h3>
+            <a href="https://www.arabic-online.net" target="_blank">منصة Arabic Online لتعلم القواعد</a>
+            <a href="https://madinaharabic.com" target="_blank">موقع Madinah Arabic التعليمي</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 2. الإنجليزية -->
+    <div id="lang-english" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة الإنجليزية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> نشأت من لهجات الجرمانية الغربية التي جلبها الغزاة الجرمان (الأنغل والساكسون) إلى بريطانيا.</p>
+            <p><strong>سنة الظهور:</strong> تعود بداياتها للقرن الخامس الميلادي (الإنجليزية القديمة).</p>
+            <p><strong>لماذا نشأت:</strong> لتلبية احتياجات التواصل والاندماج بين القبائل المستوطنة في الجزر البريطانية.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة التجارة العالمية، العلوم، الطيران، والبرمجة التقنية الحديثة.</p>
+            <div class="sample-word">مثال: "Knowledge is power." (المعرفة قوة)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة الإنجليزية</h3>
+            <a href="https://www.britishcouncil.org" target="_blank">المجلس الثقافي البريطاني (British Council)</a>
+            <a href="https://www.bbc.co.uk/learningenglish" target="_blank">منصة BBC Learning English</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 3. الفرنسية -->
+    <div id="lang-french" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة الفرنسية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> تطورت من اللاتينية العامة التي تحدث بها سكان بلاد الغال متأثرة باللغات السلتية والجرمانية.</p>
+            <p><strong>سنة الظهور:</strong> ظهرت بوضوح في القرن التاسع الميلادي (مثل وثائق قسم ستراسبورغ 842 م).</p>
+            <p><strong>لماذا نشأت:</strong> كحاجة لغة تواصل محلية متميزة عن اللاتينية البحتة بعد تفكك الإمبراطورية الرومانية.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة الدبلوماسية الدولية، الفن، الأدب، ومنتشرة بقوة في إفريقيا وأوروبا.</p>
+            <div class="sample-word">مثال: "Le savoir est la clé." (المعرفة هي المفتاح)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة الفرنسية</h3>
+            <a href="https://www.tv5monde.com" target="_blank">منصة TV5MONDE التعليمية</a>
+            <a href="https://www.francaisauthentique.com" target="_blank">موقع Français Authentique</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 4. التركية -->
+    <div id="lang-turkish" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة التركية الحديثة</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> امتداد للغات التركية القديمة، وتم إصلاحها وتحديث أبجديتها تحت إشراف مؤسس الجمهورية مصطفى كمال أتاتورك.</p>
+            <p><strong>سنة الظهور:</strong> تم اعتماد الأبجدية اللاتينية الحديثة رسمياً سنة 1928 م.</p>
+            <p><strong>لماذا نشأت:</strong> لتبسيط القراءة والكتابة، والتحول نحو الثقافة الغربية الحديثة ورفع نسبة محو الأمية.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة اقتصادية وسياحية قوية وجسر يربط الشرق الأوسط بأوروبا.</p>
+            <div class="sample-word">مثال: "Hayat güzeldir." (الحياة جميلة)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة التركية</h3>
+            <a href="https://www.yunusemre.org.tr" target="_blank">معهد يونس أمره الثقافي التركي</a>
+            <a href="https://www.duolingo.com" target="_blank">تطبيق دولينجو (Duolingo)</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 5. الإسبانية -->
+    <div id="lang-spanish" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة الإسبانية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> نشأت من اللهجة اللاتينية المحكية في منطقة قشتالة بشبه الجزيرة الإيبيرية.</p>
+            <p><strong>سنة الظهور:</strong> بدأت تظهر كمكتوبة ومنفصلة في القرنين التاسع والعاشر الميلاديين.</p>
+            <p><strong>لماذا نشأت:</strong> لتيسير التواصل اليومي بين سكان الممالك الإسبانية القديمة.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> يتحدث بها مئات الملايين حول العالم، وتعتبر من أهم لغات التجارة والأدب العالمي.</p>
+            <div class="sample-word">مثال: "El saber es poder." (المعرفة هي القوة)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة الإسبانية</h3>
+            <a href="https://www.busuu.com" target="_blank">منصة Busuu للإسبانية</a>
+            <a href="https://www.rtve.es" target="_blank">التلفزيون الإسباني الرسمي (للتدريب السمعي)</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 6. الألمانية -->
+    <div id="lang-german" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة الألمانية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> تطورت من اللغات الجرمانية الغربية في وسط أوروبا.</p>
+            <p><strong>سنة الظهور:</strong> تعود نصوصها الأولى للقرن الثامن الميلادي (العصر الجرماني القديم).</p>
+            <p><strong>لماذا نشأت:</strong> لتلبية احتياجات القبائل الجرمانية المجاورة للتواصل والتبادل التجاري والثقافي.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة الاقتصاد الأول في أوروبا، ولغة العلوم، الفلسفة، والهندسة المتقدمة.</p>
+            <div class="sample-word">مثال: "Wissen ist Macht." (المعرفة قوة)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة الألمانية</h3>
+            <a href="https://www.goethe.de" target="_blank">معهد غوته الرسمي (Goethe-Institut)</a>
+            <a href="https://www.dw.com/learn-german" target="_blank">موقع دويتشه فيله (DW Learn German)</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 7. الإيطالية -->
+    <div id="lang-italian" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة الإيطالية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> انحدرت مباشرة من اللاتينية المحكية في شبه الجزيرة الإيطالية وتأثرت بلهجات فلورنسا والأدباء مثل دانتي أليغييري.</p>
+            <p><strong>سنة الظهور:</strong> ظهرت بوضوح في النصوص الأدبية في القرنين الثاني عشر والثالث عشر الميلاديين.</p>
+            <p><strong>لماذا نشأت:</strong> لتوحيد لسان الشعب الإيطالي بعد انقسامه لعدة دويلات وممالك محلية.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة الفن، الموسيقى الكلاسيكية، الأوبرا، والتصميم العالمي.</p>
+            <div class="sample-word">مثال: "La vita è bella." (الحياة جميلة)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة الإيطالية</h3>
+            <a href="https://iiccairo.esteri.it" target="_blank">المعهد الثقافي الإيطالي</a>
+            <a href="https://www.rai.it" target="_blank">موقع الإذاعة والتلفزيون الإيطالي (RAI)</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 8. الروسية -->
+    <div id="lang-russian" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة الروسية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> لغة سلافية شرقية استخدمت الأبجدية السيريلية المقتبسة والمطورة من اليونانية والبلغارية القديمة.</p>
+            <p><strong>سنة الظهور:</strong> توثقت جذورها المكتوبة منذ القرن التاسع والعاشر الميلادي (دولة كييف روس).</p>
+            <p><strong>لماذا نشأت:</strong> لتسهيل الإدارة، التجارة، ونشر المسيحية الأرثوذكسية بين القبائل السلافية.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> من أكثر لغات العالم انتشاراً، ولغة أساسية في الفضاء، العلوم النووية، والأدب العالمي العظيم.</p>
+            <div class="sample-word">مثال: "Знание — сила." (المعرفة قوة)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة الروسية</h3>
+            <a href="https://learnrussian.rt.com" target="_blank">منصة Learn Russian الرسمية</a>
+            <a href="https://www.pushkin.institute" target="_blank">معهد بوشكين للغة الروسية</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 9. الصينية -->
+    <div id="lang-chinese" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة الصينية (الماندرين)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> تطورت عبر آلاف السنين من الرسوم الرمزية القديمة في حوض النهر الأصفر بالصين.</p>
+            <p><strong>سنة الظهور:</strong> تعود رموزها الأولى (عظام الكاهن) لأكثر من 3000 سنة (حوالي 1200 ق.م).</p>
+            <p><strong>لماذا نشأت:</strong> لتوحيد إمبراطورية الصين الشاسعة وتسجيل القوانين والإدارات الملكية.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> اللغة الأكثر تحدثاً كأصل بشري في العالم، ولغة الاقتصاد والصناعة العظمى الحالية.</p>
+            <div class="sample-word">مثال: "知识就是力量。" (المعرفة قوة)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة الصينية</h3>
+            <a href="https://www.hsk.academy" target="_blank">منصة HSK Academy لتعلم الصينية</a>
+            <a href="https://chinese.hku.hk" target="_blank">موقع جامعة هونغ كونغ لتعليم الصينية</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 10. اليابانية -->
+    <div id="lang-japanese" class="view-section">
+        <div class="details-card color-green">
+            <h2 class="color-green">اللغة اليابانية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> لغة فريدة طورت نظام كتابتها مستفيدة من الحروف الصينية (كانجي) ومبتكرة خطين محليين (هيراغانا وكاتاكانا).</p>
+            <p><strong>سنة الظهور:</strong> ظهرت أولى النصوص المكتوبة باليابانية في القرنين السابع والثامن الميلاديين.</p>
+            <p><strong>لماذا نشأت:</strong> لتسجيل التاريخ والأساطير والأدب المحلي لأرخبيل اليابان.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة التكنولوجيا المتقدمة، الأنمي، الثقافة الشعبية، والابتكار الصناعي.</p>
+            <div class="sample-word">مثال: "知識は力なり。" (المعرفة قوة)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة اليابانية</h3>
+            <a href="https://www.jpf.go.jp" target="_blank">مؤسسة اليابان الثقافية الرسمية</a>
+            <a href="https://www.nhk.or.jp/lesson/arabic/" target="_blank">راديو اليابان NHK (قسم التعليم بالعربي)</a>
+        </div>
+        <button class="back-btn" onclick="showView('arab-world-langs')">⬅ رجوع للقائمة</button>
+    </div>
+
+
+    <!-- ==========================================================
+         تفاصيل اللغات المنسية والقديمة (10 لغات)
+    =========================================================== -->
+
+    <!-- 1. القبطية -->
+    <div id="lang-coptic" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">اللغة القبطية المصرية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> هي المرحلة الأخيرة المتطورة للغة المصرية القديمة (لغة الفراعنة)، كُتبت بأبجدية يونانية مضاف إليها حروف ديموطيقية للأصوات المصرية الخالصة.</p>
+            <p><strong>سنة الظهور:</strong> ظهرت بوضوح وتحولت للخط المكتوب منذ القرنين الأول والثاني الميلاديين.</p>
+            <p><strong>لماذا نشأت:</strong> لتسهيل كتابة اللغة المصرية القديمة بأحرف واضحة بعد دخول المسيحية لمصر ولحفظ الهوية الوطنية.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> المفتاح الأساسي والوحيد لمعرفة النطق الصحيح للكلمات المصرية القديمة.</p>
+            <div class="sample-word">مثال: ⲡⲛⲟⲩϯ (بينوتي - معناه: الله)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة القبطية</h3>
+            <a href="https://st-takla.org/Coptic-Language.html" target="_blank">مرجع موقع الأنبا تكلا الشامل</a>
+            <a href="https://www.coptic-language.org" target="_blank">موسوعة Coptic Language التعليمية</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 2. الآرامية -->
+    <div id="lang-aramaic" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">اللغة الآرامية القديمة</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> ابتكعتها القبائل الآرامية السامية التي استوطنت بلاد الشام والعراق.</p>
+            <p><strong>سنة الظهور:</strong> تعود إلى حوالي القرن الحادي عشر قبل الميلاد (1100 ق.م).</p>
+            <p><strong>لماذا نشأت:</strong> كحاجة ماسة للتواصل الإداري والتجاري في الإمبراطوريات المتعاقبة بالهلال الخصيب.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> كانت لغة السيد المسيح، ولغة الدين والفكر لقرون طويلة في الشرق الأدنى.</p>
+            <div class="sample-word">مثال: 𐡔𐡋𐡌 (شلام - معناه: سلام)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة الآرامية</h3>
+            <a href="https://www.peshitta.org" target="_blank">منصة Peshitta لدراسة النصوص الآرامية</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 3. الهيروغليفية -->
+    <div id="lang-hieroglyphic" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">اللغة الهيروغليفية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> ابتكرها المصريون القدماء لتسجيل شؤون الدولة والمعابد والملوك.</p>
+            <p><strong>سنة الظهور:</strong> ظهرت مع بداية توحيد مصر حوالي 3200 قبل الميلاد.</p>
+            <p><strong>لماذا نشأت:</strong> لتوثيق التاريخ، القوانين، الأساطير، والنصوص الدينية على جدران المعابد الخالدة.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> فتحت أبواب معرفة أعظم حضارة في تاريخ البشرية القديم.</p>
+            <div class="sample-word">مثال: 𓋹 (عنخ - معناه: الحياة)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم الهيروغليفية</h3>
+            <a href="https://www.britishmuseum.org" target="_blank">المتحف البريطاني - قسم الهيروغليفية</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 4. السومرية -->
+    <div id="lang-sumerian" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">اللغة السومرية المسمارية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> ابتكعتها حضارة السومريين في جنوب بلاد الرافدين (العراق).</p>
+            <p><strong>سنة الظهور:</strong> حوالي 3100 قبل الميلاد.</p>
+            <p><strong>لماذا نشأت:</strong> لتسجيل الحسابات التجارية، الحصاد الزراعي، والأمور الإدارية والمعاملات.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> تُعتبر أم الكتابة في التاريخ البشري، حيث وضعت حجر الأساس لكل نظم التدوين.</p>
+            <div class="sample-word">مثال: 𒀭 (دينجير - معناه: إله/سماء)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة السومرية</h3>
+            <a href="https://etcsl.orinst.ox.ac.uk" target="_blank">أكسفورد - أرشيف النصوص السومرية</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 5. الفينيقية -->
+    <div id="lang-phoenician" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">اللغة الفينيقية (أم الأبجديات)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> ابتكرها الفينيقيون سكان الساحل الشامي (لبنان وفلسطين حالياً).</p>
+            <p><strong>سنة الظهور:</strong> حوالي 1050 قبل الميلاد.</p>
+            <p><strong>لماذا نشأت:</strong> لتسهيل التجارة البحرية والكتابة السريعة بعيداً عن تعقيد الرموز المسمارية والهيروغليفية.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> هي "أم الأبجديات"؛ فمنها اشتقت الأبجدية اليونانية واللاتينية التي تكتب بها معظم لغات العالم اليوم.</p>
+            <div class="sample-word">مثال: 𐤔𐤋𐤌 (شلوم - معناه: سلام)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة الفينيقية</h3>
+            <a href="https://www.ancientscripts.com/phoenician.html" target="_blank">موسوعة الخطوط القديمة - الفينيقية</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 6. النوردية القديمة -->
+    <div id="lang-oldnorse" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">اللغة النوردية القديمة (الفايكنج)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> اللغة الجرمانية الشمالية التي تحدث بها شعوب إسكندنافيا وعصر الفايكنج وكُتبت بحروف الرون (Runes).</p>
+            <p><strong>سنة الظهور:</strong> ظهرت وتطورت منذ القرن الثامن الميلادي فصاعداً.</p>
+            <p><strong>لماذا نشأت:</strong> لتسجيل الملاحم الأسطورية، النقوش على الأحجار التذكارية، والتواصل البحري.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> هي أصل اللغات الإيسلندية والنرويجية الحديثة، ومفتاح دراسة تاريخ الفايكنج.</p>
+            <div class="sample-word">مثال: ᛟᛞᛁᚾ (أودين - اسم الإله الأسطوري)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم النوردية القديمة</h3>
+            <a href="https://www.vikingsofbjornstad.com/Old_Norse_Dictionary.shtm" target="_blank">قاموس وقواعد النوردية القديمة</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 7. اللاتينية -->
+    <div id="lang-latin" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">اللغة اللاتينية الكلاسيكية</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> نشأت في منطقة لاتينيوم بإيطاليا وأصبحت لغة الإمبراطورية الرومانية.</p>
+            <p><strong>سنة الظهور:</strong> منذ القرن السابع قبل الميلاد (700 ق.م).</p>
+            <p><strong>لماذا نشأت:</strong> لتنظيم شؤون الإمبراطورية والقوانين الرومانية وإدارتها.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> الأم الشرعية للغات الأوروبية (الفرنسية والإسبانية)، وتُستخدم في المصطلحات الطبية والعلمية والقانونية.</p>
+            <div class="sample-word">مثال: "Carpe diem." (اغتنم اليوم)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم اللغة اللاتينية</h3>
+            <a href="https://latinum.org.uk" target="_blank">منصة Latinum لتعلم اللاتينية</a>
+            <a href="https://thelatinlibrary.com" target="_blank">مكتبة النصوص اللاتينية الكلاسيكية</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 8. السنسكريتية -->
+    <div id="lang-sanskrit" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">اللغة السنسكريتية المقدسة</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> لغة هندوأوروبية قديمة تتميز ببنية رياضية وقواعد صارمة تجعلها موصوفة باللغة "المهندسة".</p>
+            <p><strong>سنة الظهور:</strong> تعود للفترة الفيدية (حوالي 1500 قبل الميلاد).</p>
+            <p><strong>لماذا نشأت:</strong> كلسان مقدس لنقل النصوص الدينية، الفلسفية، والعلمية في الهند القديمة.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> أساس دراسة اللغويات المقارنة، وتحتوي على تراث فلسفي وعلمي ضخم جداً.</p>
+            <div class="sample-word">مثال: ॐ (أوم - الرمز الروحي المقدس)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم السنسكريتية</h3>
+            <a href="https://sanskrit.nic.in" target="_blank">بوابة الحكومة الهندية لتعلم السنسكريتية</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 9. الإسبرانتو -->
+    <div id="lang-esperanto" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">لغة الإسبرانتو المصنوعة</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> ابتكرها طبيب العيون البولندي "لودويك ليدزارد زامنهوف".</p>
+            <p><strong>سنة الظهور:</strong> أطلقها سنة 1887 م في كتاب باسم "الدكتور الأمل".</p>
+            <p><strong>لماذا نشأت:</strong> لتكون لغة ثانية محايدة وسهلة للغاية لتوحيد التواصل العالمي بين شعوب الأرض دون انحياز قومي.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة مصممة بلا شذوذ نحوي، تُتعلم في أسابيع قليلة لتسهيل التواصل الدولي.</p>
+            <div class="sample-word">مثال: "Saluton, mondo!" (مرحباً بالعالم!)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم الإسبرانتو</h3>
+            <a href="https://lernu.net" target="_blank">منصة Lernu الرسمية لتعلم الإسبرانتو</a>
+            <a href="https://www.duolingo.com" target="_blank">دورة الإسبرانتو عبر دولينجو</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 10. الأمازيغية -->
+    <div id="lang-amazigh" class="view-section">
+        <div class="details-card color-purple">
+            <h2 class="color-purple">اللغة الأمازيغية (تيفيناغ)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> من أقدم اللغات الحية في شمال إفريقيا، وتُكتُب بخط "تيفيناغ" الهندسي المذهل.</p>
+            <p><strong>سنة الظهور:</strong> يعود تاريخ نقوشها لآلاف السنين (أكثر من 3000 سنة قبل الميلاد).</p>
+            <p><strong>لماذا نشأت:</strong> للتواصل والمعيشة وتدوين مظاهر الحياة لسكان شمال إفريقيا الأصليين (الأمازيغ).</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة حية ورسمية تعبر عن ثقافة وعراقة إفريقية أصيلة.</p>
+            <div class="sample-word">مثال: ⴰⵣⵓⵍ (أزول - معناه: مرحباً)</div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم الأمازيغية</h3>
+            <a href="https://www.ircam.ma" target="_blank">المعهد الملكي للثقافة الأمازيغية</a>
+        </div>
+        <button class="back-btn" onclick="showView('forgotten-museum')">⬅ رجوع للقائمة</button>
+    </div>
+
+
+    <!-- ==========================================================
+         تفاصيل لغات البرمجة والتطوير (10 لغات)
+    =========================================================== -->
+
+    <!-- 1. بايثون -->
+    <div id="prog-python" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">لغة بايثون (Python)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> صممها المبرمج الهولندي "جايدو فان روسم" في معهد أبحاث الرياضيات بفرنسا.</p>
+            <p><strong>سنة الظهور:</strong> تم إطلاقها لأول مرة سنة 1991 م.</p>
+            <p><strong>لماذا نشأت:</strong> لسد الفجوة بين لغات البرمجة المعقدة ولغات النصوص السريعة مع التركيز على بساطة السطور.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> الأساس الأول للذكاء الاصطناعي، تعلم الآلة، تحليل البيانات، وتطوير السيرفرات.</p>
+            <div class="sample-word">مثال كود: <code>print("Hidden Source")</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم بايثون</h3>
+            <a href="https://www.python.org" target="_blank">الموقع الرسمي للغة بايثون</a>
+            <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank">أكاديمية الزيرو (شرح بايثون بالعربي)</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 2. جافا سكريبت -->
+    <div id="prog-js" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">لغة جافا سكريبت (JavaScript)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> صممها "برندان إيخ" لصالح شركة نتسكيب (Netscape).</p>
+            <p><strong>سنة الظهور:</strong> ظهرت سنة 1995 م.</p>
+            <p><strong>لماذا نشأت:</strong> لإعطاء صفحات الإنترنت الثابتة حياة وتفاعلية (مثل تحريك العناصر والنوافذ).</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> اللغة الوحيدة التي تعمل داخل المتصفح لصنع الويب التفاعلي وتطوير تطبيقات الموبايل والمواقع.</p>
+            <div class="sample-word">مثال كود: <code>alert("Hello!");</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم جافا سكريبت</h3>
+            <a href="https://javascript.info" target="_blank">منصة JavaScript.info الشاملة</a>
+            <a href="https://www.freecodecamp.org" target="_blank">منصة FreeCodeCamp المجانية</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 3. HTML -->
+    <div id="prog-html" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">لغة الهيكل (HTML)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> ابتكرها العالم البريطاني "تيم بيرنرز لي" مخترع شبكة الإنترنت.</p>
+            <p><strong>سنة الظهور:</strong> ظهرت رسمياً سنة 1993 م.</p>
+            <p><strong>لماذا نشأت:</strong> لتكون لغة ترميز موحدة تتيح للعلماء مشاركة وعرض المستندات عبر متصفحات الإنترنت.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> تمثل العمود الفقري والهيكل الأساسي لأي صفحة ويب في العالم (نصوص، صور، روابط).</p>
+            <div class="sample-word">مثال كود: <code>&lt;h1&gt;Hidden Source&lt;/h1&gt;</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم HTML</h3>
+            <a href="https://www.w3schools.com/html" target="_blank">موقع W3Schools لتعلم HTML</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 4. CSS -->
+    <div id="prog-css" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">لغة التنسيق (CSS)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> اقترحها "هاكون فيوم لي" لتعمل بجانب HTML.</p>
+            <p><strong>سنة الظهور:</strong> تم إطلاقها سنة 1996 م.</p>
+            <p><strong>لماذا نشأت:</strong> لفصل محتوى الصفحة (HTML) عن تصميمها وألوانها وتنسيقها البصري.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> مسؤولة عن إعطاء المواقع الشكل الجمالي، الألوان، الخلفيات، والتجاوب مع الهواتف.</p>
+            <div class="sample-word">مثال كود: <code>body { background: #0b0b10; }</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم CSS</h3>
+            <a href="https://www.w3schools.com/css" target="_blank">موقع W3Schools لتعلم CSS</a>
+            <a href="https://css-tricks.com" target="_blank">منصة CSS-Tricks الشهيرة</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 5. C++ -->
+    <div id="prog-cpp" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">لغة سي بلس بلس (C++)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> طورها العالم الدنماركي "بيارن ستروستروب" كامتداد للغة C.</p>
+            <p><strong>سنة الظهور:</strong> ظهرت سنة 1985 م.</p>
+            <p><strong>لماذا نشأت:</strong> لإضافة ميزات البرمجة كائنية التوجه (OOP) مع الحفاظ على السرعة الفائقة للتحكم بموارد الجهاز.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> أساس صناعة الألعاب الكبرى (Game Engines)، أنظمة التشغيل، وبرامج الجرافيك الثقيلة.</p>
+            <div class="sample-word">مثال كود: <code>std::cout &lt;&lt; "Hello";</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم C++</h3>
+            <a href="https://www.learncpp.com" target="_blank">منصة LearnCPP الشاملة</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 6. Java -->
+    <div id="prog-java" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">لغة جافا (Java)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> تطوير فريق "جيم جوسلينج" في شركة سان ميكروسيستمز.</p>
+            <p><strong>سنة الظهور:</strong> تم إطلاقها سنة 1995 م.</p>
+            <p><strong>لماذا نشأت:</strong> تحت شعار "اكتب مرة واحدة، شغلها في أي مكان" (Write Once, Run Anywhere).</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> اللغة الأساسية لتطوير تطبيقات نظام أندرويد (Android)، الأنظمة البنكية، والشركات الكبرى.</p>
+            <div class="sample-word">مثال كود: <code>System.out.println("Java");</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم جافا</h3>
+            <a href="https://www.oracle.com/java/" target="_blank">موقع أوراكل الرسمي للغة جافا</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 7. PHP -->
+    <div id="prog-php" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">لغة بي إتش بي (PHP)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> المبرمج الدنماركي الكندي "راسموس ليردورف".</p>
+            <p><strong>سنة الظهور:</strong> ظهرت سنة 1995 م.</p>
+            <p><strong>لماذا نشأت:</strong> لمتابعة صفحة سيرته الذاتية على الويب ثم تطورت لتصبح لغة برمجة خلفية (Backend).</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> تدير أكثر من 70% من مواقع الإنترنت في العالم، وهي الأساس لنظام ووردبريس (WordPress).</p>
+            <div class="sample-word">مثال كود: <code>&lt;?php echo "PHP"; ?&gt;</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم PHP</h3>
+            <a href="https://www.php.net" target="_blank">الموقع الرسمي للغة PHP</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 8. SQL -->
+    <div id="prog-sql" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">لغة قواعد البيانات (SQL)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> طورها الباحثان "دونالد تشامبرلين" و"ريموند باويس" في شركة IBM.</p>
+            <p><strong>سنة الظهور:</strong> ظهرت في السبعينيات (حوالي 1974 م).</p>
+            <p><strong>لماذا نشأت:</strong> لتخزين، استرجاع، وإدارة البيانات الضخمة داخل الجداول وقواعد البيانات العلائقية.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> العمود الفقري لأي تطبيق يحفظ بيانات المستخدمين، المنتجات، أو الحسابات.</p>
+            <div class="sample-word">مثال كود: <code>SELECT * FROM users;</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم SQL</h3>
+            <a href="https://www.w3schools.com/sql" target="_blank">موقع W3Schools لتعلم SQL</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 9. TypeScript -->
+    <div id="prog-ts" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">تايپ سكريبت (TypeScript)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> طورتها شركة مايكروسوفت (Microsoft) بقيادة أندرس هيلسبيرغ.</p>
+            <p><strong>سنة الظهور:</strong> تم إطلاقها سنة 2012 م.</p>
+            <p><strong>لماذا نشأت:</strong> لسد عيوب جافا سكريبت في المشاريع الكبرى عن طريق إضافة "أنواع البيانات" (Types) لمنع الأخطاء.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> أصبحت المعيار الحديث لتطوير تطبيقات الويب الضخمة (مثل Angular و React).</p>
+            <div class="sample-word">مثال كود: <code>let name: string = "Source";</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم TypeScript</h3>
+            <a href="https://www.typescriptlang.org" target="_blank">الموقع الرسمي لـ TypeScript</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+    <!-- 10. C# -->
+    <div id="prog-csharp" class="view-section">
+        <div class="details-card color-blue">
+            <h2 class="color-blue">لغة سي شارب (#C)</h2>
+            <p><strong>من اخترعها / نشأتها:</strong> طورتها شركة مايكروسوفت (Microsoft) ضمن منصة .NET.</p>
+            <p><strong>سنة الظهور:</strong> ظهرت سنة 2000 م.</p>
+            <p><strong>لماذا نشأت:</strong> لتوفير لغة قوية، حديثة، وسهلة لتطوير برمجيات نظام ويندوز والألعاب.</p>
+            <p><strong>فايدتها وماذا تفعل:</strong> لغة أساسية لتطوير الألعاب عبر محرك Unity الشهير، وتطبيقات سطح المكتب والسيرفرات.</p>
+            <div class="sample-word">مثال كود: <code>Console.WriteLine("C#");</code></div>
+        </div>
+        <div class="links-container">
+            <h3>روابط ومصادر تعلم C#</h3>
+            <a href="https://learn.microsoft.com/dotnet/csharp/" target="_blank">موقع مايكروسوفت الرسمي لتعلم C#</a>
+        </div>
+        <button class="back-btn" onclick="showView('programming-hub')">⬅ رجوع للقائمة</button>
+    </div>
+
+
+    <!-- السكريبت البرمجي للتنقل السلس -->
     <script>
-        const searchInput = document.getElementById('search-input');
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const cards = document.querySelectorAll('.card');
-
-        // كود البحث
-        searchInput.addEventListener('keyup', () => {
-            const searchValue = searchInput.value.toLowerCase();
-            cards.forEach(card => {
-                const title = card.querySelector('h2').innerText.toLowerCase();
-                if (title.includes(searchValue)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
+        function showView(viewId) {
+            var views = document.querySelectorAll('.view-section');
+            views.forEach(function(view) {
+                view.classList.remove('active-view');
             });
-        });
-
-        // كود الفلترة (الكل - لغات - برمجة)
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelector('.filter-btn.active').classList.remove('active');
-                btn.classList.add('active');
-                
-                const filterValue = btn.getAttribute('data-filter');
-                
-                cards.forEach(card => {
-                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
+            document.getElementById(viewId).classList.add('active-view');
+            window.scrollTo(0, 0);
+        }
     </script>
 </body>
 </html>
